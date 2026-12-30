@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Refer a Friend — Travel Presentation</title>
+<style>
+  :root{
+    --brand:#0e7490; --brand-dark:#155e75; --accent:#f59e0b;
+    --bg:#f0f9ff; --card:#ffffff; --text:#0f172a; --muted:#64748b;
+    --border:#e2e8f0; --danger:#dc2626; --success:#16a34a;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.55; padding-bottom:60px;
+  }
+  .hero{
+    background:linear-gradient(135deg,var(--brand) 0%,var(--brand-dark) 100%);
+    color:#fff; padding:52px 20px 60px; text-align:center;
+  }
+  .hero .badge{
+    display:inline-block; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.35);
+    border-radius:999px; padding:6px 16px; font-size:13px; letter-spacing:.5px; margin-bottom:16px;
+  }
+  .hero h1{font-size:clamp(26px,4.5vw,40px); font-weight:800; margin-bottom:14px;}
+  .hero p{max-width:720px; margin:0 auto; font-size:clamp(15px,2vw,18px); color:#e0f2fe;}
+  .hero .highlight{color:#fde68a; font-weight:700;}
+  .wrap{max-width:860px; margin:0 auto; padding:0 18px;}
+  .form-card{
+    background:var(--card); border-radius:18px; box-shadow:0 12px 32px rgba(2,44,56,.10);
+    margin-top:-32px; padding:30px clamp(18px,4vw,42px) 38px;
+  }
+  .timezone-row{
+    display:flex; flex-wrap:wrap; gap:14px; align-items:flex-end;
+    background:#ecfeff; border:1px solid #a5f3fc; border-radius:12px; padding:16px; margin-bottom:26px;
+  }
+  .timezone-row label{font-size:13px; font-weight:700; color:var(--brand-dark); display:block; margin-bottom:6px;}
+  .timezone-row select, .timezone-row input{
+    padding:10px 12px; border:1px solid var(--border); border-radius:10px; font-size:15px; background:#fff; min-width:200px;
+  }
+  .entry{
+    border:1px solid var(--border); border-radius:14px; padding:22px; margin-bottom:22px; position:relative;
+    background:#fbfdff;
+  }
+  .entry-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;}
+  .entry-title{font-weight:800; font-size:16px; color:var(--brand-dark);}
+  .remove-btn{
+    background:#fee2e2; color:var(--danger); border:none; border-radius:8px;
+    padding:6px 12px; font-size:13px; font-weight:700; cursor:pointer;
+  }
+  .remove-btn:hover{background:#fecaca;}
+  .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;}
+  @media(max-width:640px){.grid{grid-template-columns:1fr;}}
+  .field label{display:block; font-size:13px; font-weight:700; margin-bottom:6px; color:#334155;}
+  .field label .req{color:var(--danger);}
+  .field input, .field select{
+    width:100%; padding:11px 13px; border:1px solid #cbd5e1; border-radius:10px; font-size:15px; background:#fff;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .field input:focus, .field select:focus{outline:none; border-color:var(--brand); box-shadow:0 0 0 3px rgba(14,116,144,.15);}
+  .field .hint{font-size:12px; color:var(--muted); margin-top:4px;}
+  .field.error input, .field.error select{border-color:var(--danger);}
+  .field .err-msg{font-size:12px; color:var(--danger); margin-top:4px; display:none;}
+  .field.error .err-msg{display:block;}
+  .add-more{
+    display:flex; align-items:center; justify-content:center; gap:8px; width:100%;
+    padding:16px; border:2px dashed var(--brand); border-radius:14px; background:#ecfeff;
+    color:var(--brand-dark); font-size:17px; font-weight:800; cursor:pointer; margin:8px 0 26px;
+    transition:background .15s;
+  }
+  .add-more:hover{background:#cffafe;}
+  .submit-btn{
+    width:100%; padding:17px; border:none; border-radius:14px; font-size:18px; font-weight:800;
+    background:linear-gradient(135deg,var(--accent),#d97706); color:#fff; cursor:pointer;
+    box-shadow:0 8px 20px rgba(217,119,6,.35); transition:transform .12s;
+  }
+  .submit-btn:hover{transform:translateY(-2px);}
+  .success{
+    display:none; text-align:center; padding:34px 20px;
+  }
+  .success .check{
+    width:70px; height:70px; border-radius:50%; background:#dcfce7; color:var(--success);
+    font-size:36px; display:flex; align-items:center; justify-content:center; margin:0 auto 16px;
+  }
+  .success h2{color:var(--success); margin-bottom:8px;}
+  .success p{color:var(--muted);}
+  .fineprint{text-align:center; font-size:12px; color:var(--muted); margin-top:20px;}
+</style>
+<base target="_blank">
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">✈️ TRAVEL REFERRAL PROGRAM</div>
+  <h1>Know Someone Who Loves to Travel?</h1>
+  <p>Refer them to watch our <strong>live travel presentation</strong> where we demo our travel booking platform — where they could get access to <span class="highlight">zero-markup travel deals</span>. It's just <strong>45 minutes</strong>, and they'll also receive an <span class="highlight">exclusive vacation certificate</span> as our thank you!</p>
+</header>
+
+<div class="wrap">
+  <div class="form-card">
+    <form id="referralForm" novalidate>
+
+      <div id="entries"></div>
+
+      <button type="button" class="add-more" id="addMore">➕ &nbsp;ADD MORE</button>
+
+      <button type="submit" class="submit-btn">SUBMIT REFERRALS</button>
+      <p class="fineprint">No purchase obligation. No timeshare. Just 45 minutes of travel demos and a thank-you gift.</p>
+    </form>
+
+    <div class="success" id="successBox">
+      <div class="check">✓</div>
+      <h2>Referral Submitted!</h2>
+      <p>Thank you! Your referral has been received.<br>We'll reach out to confirm their presentation time.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- Base time slots in EASTERN TIME (your reference) ---------- */
+const BASE_SLOTS_ET = ["13:00","13:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30","18:00","18:30","19:00","19:30"];
+
+const CERTIFICATES = [
+  "5-day/4-night Cruise for 2",
+  "6-day/5-night Hawaii Hotel Stay Certificate for 2",
+  "4-day/3-night U.S. Hotel Stay Certificate for 2",
+  "6-day/5-night Mexico Hotel Stay Certificate",
+  "6-day/5-night Resort Stay Puerto Plata (Dominican Republic)"
+];
+
+/* ---------- Tomorrow's date (visitor's local time) ---------- */
+function tomorrowLocal(){
+  const d = new Date();
+  d.setDate(d.getDate() + 1);
+  return d;
+}
+function fmtDateInput(d){ // yyyy-mm-dd for the hidden/locked date
+  const m = String(d.getMonth()+1).padStart(2,"0");
+  const day = String(d.getDate()).padStart(2,"0");
+  return `${d.getFullYear()}-${m}-${day}`;
+}
+function fmtDatePretty(d){
+  return d.toLocaleDateString("en-US",{weekday:"long", month:"long", day:"numeric", year:"numeric"});
+}
+
+/* ---------- Timezone offset math (handles DST correctly) ---------- */
+function tzOffsetMinutes(date, timeZone){
+  const dtf = new Intl.DateTimeFormat("en-US",{timeZone,hour12:false,
+    year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  const parts = {};
+  dtf.formatToParts(date).forEach(p=>{ if(p.type!=="literal") parts[p.type]=p.value; });
+  const asUTC = Date.UTC(+parts.year, +parts.month-1, +parts.day, +parts.hour % 24, +parts.minute, +parts.second);
+  return Math.round((asUTC - date.getTime())/60000);
+}
+
+/* Convert an ET wall-clock slot (e.g. "13:30") on `dateFor` into the selected zone's wall time */
+function convertSlot(slotET, dateFor, zone){
+  const [h,m] = slotET.split(":").map(Number);
+  const etOffset = tzOffsetMinutes(new Date(), "America/New_York");
+  const slotAsUTC = Date.UTC(dateFor.getFullYear(), dateFor.getMonth(), dateFor.getDate(), h, m) - etOffset*60000;
+  const zoneOffset = tzOffsetMinutes(new Date(), zone);
+  const local = new Date(slotAsUTC + zoneOffset*60000);
+  let hh = local.getHours(), mm = local.getMinutes();
+  const ap = hh >= 12 ? "PM" : "AM";
+  hh = hh % 12 || 12;
+  return `${hh}:${String(mm).padStart(2,"0")} ${ap}`;
+}
+
+function buildTimeOptions(zone){
+  const t = tomorrowLocal();
+  return BASE_SLOTS_ET.map(s => {
+    const label = convertSlot(s, t, zone);
+    const value = `${s} ET`; // stored value stays in ET so YOU always get Eastern times
+    return `<option value="${value}">${label}</option>`;
+  }).join("");
+}
+
+/* ---------- Entry block template ---------- */
+let entryCount = 0;
+function entryHTML(n){
+  return `
+  <div class="entry" data-entry="${n}">
+    <div class="entry-head">
+      <span class="entry-title">👤 Referral #${n}</span>
+      <button type="button" class="remove-btn" onclick="removeEntry(this)" ${n===1?"style='display:none'":""}>Remove</button>
+    </div>
+    <div class="grid">
+      <div class="field">
+        <label>First Name <span class="req">*</span></label>
+        <input type="text" name="firstName" required placeholder="e.g. Maria">
+        <div class="err-msg">First name is required.</div>
+      </div>
+      <div class="field">
+        <label>Last Name <span class="req">*</span></label>
+        <input type="text" name="lastName" required placeholder="e.g. Santos">
+        <div class="err-msg">Last name is required.</div>
+      </div>
+      <div class="field">
+        <label>Referred By <span class="req">*</span></label>
+        <input type="text" name="referredBy" required placeholder="Your name">
+        <div class="err-msg">Please tell us who referred them.</div>
+      </div>
+      <div class="field">
+        <label>Mobile Number <span class="req">*</span></label>
+        <input type="tel" name="mobile" required placeholder="(555) 123-4567">
+        <div class="err-msg">Enter a valid mobile number.</div>
+      </div>
+      <div class="field">
+        <label>Email Address <span class="req">*</span></label>
+        <input type="email" name="email" required placeholder="name@email.com">
+        <div class="err-msg">Enter a valid email address.</div>
+      </div>
+      <div class="field">
+        <label>Preferred Gift Type <span class="req">*</span></label>
+        <select name="gift" required>
+          <option value="">— Select a vacation certificate —</option>
+          ${CERTIFICATES.map(c=>`<option value="${c}">${c}</option>`).join("")}
+        </select>
+        <div class="err-msg">Please pick a gift.</div>
+      </div>
+      <div class="field">
+        <label>Preferred Date <span class="req">*</span></label>
+        <input type="date" name="date" required>
+        <div class="err-msg">Please pick a date.</div>
+      </div>
+      <div class="field">
+        <label>Preferred Time <span class="req">*</span></label>
+        <select name="time" class="time-select" required>
+          <option value="">— Select a time —</option>
+        </select>
+        <div class="err-msg">Please pick a time.</div>
+      </div>
+      <div class="field">
+        <label>Your Timezone <span class="req">*</span></label>
+        <select name="timezone" class="tz-select" required>
+            <option value="America/New_York">Eastern Time (ET)</option>
+            <option value="America/Chicago">Central Time (CT)</option>
+            <option value="America/Denver">Mountain Time (MT)</option>
+            <option value="America/Los_Angeles">Pacific Time (PT)</option>
+            <option value="America/Anchorage">Alaska Time (AKT)</option>
+            <option value="Pacific/Honolulu">Hawaii Time (HT)</option>
+            <option value="America/St_Johns">Newfoundland Time (NT)</option>
+          </select>
+        <div class="hint">Times convert automatically from Eastern.</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function refreshEntryNumbering(){
+  document.querySelectorAll(".entry").forEach((el,i)=>{
+    el.querySelector(".entry-title").textContent = `👤 Referral #${i+1}`;
+  });
+}
+
+function addEntry(){
+  const container = document.getElementById("entries");
+  const div = document.createElement("div");
+  div.innerHTML = entryHTML(0);
+  const entry = div.firstElementChild;
+  container.appendChild(entry);
+  refreshEntryTimes(entry);
+  refreshEntryNumbering();
+  entry.scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+function removeEntry(btn){
+  btn.closest(".entry").remove();
+  refreshEntryNumbering();
+}
+
+/* Refresh the time options of a single entry based on its own timezone pick */
+function refreshEntryTimes(entry){
+  const zone = entry.querySelector('[name="timezone"]').value;
+  const opts = buildTimeOptions(zone);
+  const sel = entry.querySelector(".time-select");
+  const prev = sel.value;
+  sel.innerHTML = `<option value="">— Select a time —</option>` + opts;
+  if(prev) sel.value = prev; // keep selection across timezone switches
+}
+
+document.getElementById("addMore").addEventListener("click", addEntry);
+
+/* Timezone change inside any entry updates that entry's time slots */
+document.getElementById("entries").addEventListener("change", function(e){
+  if(e.target.matches('.tz-select')){
+    refreshEntryTimes(e.target.closest(".entry"));
+  }
+});
+
+/* ---------- Validation + submit ---------- */
+const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const phoneRe = /^[+()\-.\s\d]{7,20}$/;
+
+function validateEntry(entry){
+  let ok = true;
+  entry.querySelectorAll(".field").forEach(f=>f.classList.remove("error"));
+  const req = (name) => entry.querySelector(`[name="${name}"]`);
+
+  [["firstName"],["lastName"],["referredBy"]].forEach(([n])=>{
+    const el = req(n);
+    if(!el.value.trim()){ el.closest(".field").classList.add("error"); ok=false; }
+  });
+  const mob = req("mobile");
+  if(!phoneRe.test(mob.value.trim())){ mob.closest(".field").classList.add("error"); ok=false; }
+  const em = req("email");
+  if(!emailRe.test(em.value.trim())){ em.closest(".field").classList.add("error"); ok=false; }
+  if(!req("gift").value){ req("gift").closest(".field").classList.add("error"); ok=false; }
+  if(!req("time").value){ req("time").closest(".field").classList.add("error"); ok=false; }
+  if(!req("date").value){ req("date").closest(".field").classList.add("error"); ok=false; }
+  return ok;
+}
+
+document.getElementById("referralForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+  const entries = [...document.querySelectorAll(".entry")];
+  let allOk = true;
+  entries.forEach(en=>{ if(!validateEntry(en)) allOk=false; });
+  if(!allOk){
+    const firstErr = document.querySelector(".field.error");
+    if(firstErr) firstErr.scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+
+  // Collect the data (all times normalized back to ET for your records)
+  const data = entries.map(en=>({
+    firstName: en.querySelector('[name="firstName"]').value.trim(),
+    lastName:  en.querySelector('[name="lastName"]').value.trim(),
+    referredBy:en.querySelector('[name="referredBy"]').value.trim(),
+    mobile:    en.querySelector('[name="mobile"]').value.trim(),
+    email:     en.querySelector('[name="email"]').value.trim(),
+    gift:      en.querySelector('[name="gift"]').value,
+    date:      en.querySelector('[name="date"]').value,
+    timeET:    en.querySelector('[name="time"]').value,
+    timezone:  en.querySelector('[name="timezone"]').value
+  }));
+
+  /* Send to Formspree — each submission is emailed to you */
+  const submitBtn = this.querySelector(".submit-btn");
+  submitBtn.disabled = true;
+  submitBtn.textContent = "SUBMITTING...";
+  try{
+    const resp = await fetch("https://formspree.io/f/xdezbrpl", {
+      method:"POST",
+      headers:{"Content-Type":"application/json", "Accept":"application/json"},
+      body: JSON.stringify({ referrals: data, submittedAt: new Date().toISOString(), count: data.length })
+    });
+    if(!resp.ok) throw new Error("Formspree error " + resp.status);
+    document.getElementById("referralForm").style.display = "none";
+    document.getElementById("successBox").style.display = "block";
+    window.scrollTo({top:0, behavior:"smooth"});
+  }catch(err){
+    alert("Something went wrong submitting. Please try again.");
+    submitBtn.disabled = false;
+    submitBtn.textContent = "SUBMIT REFERRALS";
+  }
+});
+
+/* ---------- Init ---------- */
+document.getElementById("entries").innerHTML = entryHTML(1);
+refreshEntryTimes(document.querySelector(".entry"));
+</script>
+</body>
+</html>
